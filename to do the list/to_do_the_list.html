@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Taskflow | My Daily Planner</title>
+  <!--yaha se html ko css se link kiya gya hai -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="top-bar">
+      <a class="brand" href="#" aria-label="Taskflow home">
+        <span class="brand-icon">✓</span>
+        <span>taskflow</span>
+      </a>
+
+      <div class="header-actions">
+        <span class="today-date" id="todayDate"></span>
+        <button class="icon-button" id="themeButton" type="button"
+          aria-label="Switch between light and dark mode">☾</button>
+      </div>
+    </header>
+
+    <section class="welcome-section">
+      <h1>Good day. Let's get things done.</h1>
+      <p>A little progress each day adds up to big results.</p>
+    </section>
+
+    <section class="stats-grid" aria-label="Task summary">
+      <article class="stat-card">
+        <div class="stat-label">Total tasks <span class="stat-icon">▤</span></div>
+        <p class="stat-number" id="totalCount">0</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-label">Completed <span class="stat-icon">✓</span></div>
+        <p class="stat-number" id="completedCount">0</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-label">Pending <span class="stat-icon">◷</span></div>
+        <p class="stat-number" id="pendingCount">0</p>
+      </article>
+    </section>
+
+    <div class="content-layout">
+      <main class="tasks-panel">
+        <div class="section-heading">
+          <h2>My tasks</h2>
+          <span class="count-badge" id="visibleCount">0 tasks</span>
+        </div>
+
+        <div class="search-row">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search"
+              placeholder="Search your tasks..." aria-label="Search tasks">
+          </label>
+        </div>
+
+        <nav class="filter-row" id="filterButtons" aria-label="Filter tasks">
+          <button class="filter-button active" data-filter="all" type="button">All tasks</button>
+          <button class="filter-button" data-filter="pending" type="button">Pending</button>
+          <button class="filter-button" data-filter="completed" type="button">Completed</button>
+          <button class="filter-button" data-filter="today" type="button">Due today</button>
+        </nav>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+        <button class="primary-button add-task-button" id="addTaskButton" type="button">
+          ＋ Add a new task
+        </button>
+      </main>
+
+      <aside class="sidebar">
+        <h2>Your progress</h2>
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>Completion rate</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <section>
+          <h3>Categories</h3>
+          <div class="category-list" id="categoryList"></div>
+        </section>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="helpful-tip">
+          💡 <strong>A small tip</strong><br>
+          Break big goals into smaller tasks. Start with the most important one.
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal">
+    <form class="task-modal" id="taskForm">
+      <div class="modal-heading">
+        <h2 id="modalTitle">Add a task</h2>
+        <button class="close-button" id="closeModalButton" type="button"
+          aria-label="Close form">×</button>
+      </div>
+
+      <div class="form-field">
+        <label for="taskTitle">Task name *</label>
+        <input id="taskTitle" type="text" maxlength="90"
+          placeholder="e.g. Finish assignment" required>
+        <small class="form-error" id="formError"></small>
+      </div>
+
+      <div class="form-field">
+        <label for="taskDescription">Description (optional)</label>
+        <input id="taskDescription" type="text" maxlength="180"
+          placeholder="Add a few details...">
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="taskCategory">Category</label>
+          <select id="taskCategory">
+            <option>Personal</option>
+            <option>Work</option>
+            <option>Study</option>
+            <option>Health</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="taskDueDate">Due date (optional)</label>
+        <input id="taskDueDate" type="date">
+      </div>
+
+      <div class="modal-actions">
+        <button class="secondary-button" id="cancelButton" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Save task</button>
+      </div>
+    </form>
+  </div>
+<!-- is code se javasscrpit file link karte hai-->
+  <script src="script.js"></script>
+  
+</body>
+</html>

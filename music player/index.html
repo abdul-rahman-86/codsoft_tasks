@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Music Player</title>
+
+    <!-- CSS file connect ki -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="music-player">
+
+        <h2>🎵 My Music</h2>
+        <p class="subtitle">Feel every beat</p>
+
+        <!-- Album cover -->
+        <div class="album-box">
+            <img id="cover" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500" alt="Album Cover">
+        </div>
+
+        <!-- Song details -->
+        <div class="song-info">
+            <div>
+                <h3 id="song-title">Night Changes</h3>
+                <p id="artist">One Direction</p>
+            </div>
+
+            <button id="favorite" class="heart">♡</button>
+        </div>
+
+        <!-- Audio element -->
+        <audio id="audio"></audio>
+
+        <!-- Progress bar -->
+        <div class="progress-container">
+            <input type="range" id="progress" value="0" min="0" max="100">
+
+            <div class="time">
+                <span id="current-time">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <!-- Music controls -->
+        <div class="controls">
+
+            <button id="shuffle" title="Shuffle">🔀</button>
+
+            <button id="previous" title="Previous">⏮</button>
+
+            <button id="play" class="play-btn" title="Play">▶</button>
+
+            <button id="next" title="Next">⏭</button>
+
+            <button id="repeat" title="Repeat">🔁</button>
+
+        </div>
+
+        <!-- Volume control -->
+        <div class="volume-box">
+            <button id="mute">🔊</button>
+
+            <input type="range" id="volume"
+                   min="0" max="1" step="0.01" value="0.7">
+        </div>
+
+        <!-- Playlist -->
+        <div class="playlist-section">
+
+            <h3>My Playlist</h3>
+
+            <div id="playlist"></div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript file connect ki -->
+    <script src="script.js"></script>
+
+</body>
+</html>
